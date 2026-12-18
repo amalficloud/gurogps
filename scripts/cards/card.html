@@ -1,0 +1,169 @@
+<!doctype html>
+<!-- Guro GPS product card (1080x1080). Rendered to PNG by scripts/cards/render.sh
+     Open in a browser with ?id=vehicle (or personal, child-card, dog, cattle, magnetic, ais140). -->
+<html><head><meta charset="utf-8">
+<link rel="stylesheet" href="fonts/fonts.css">
+<style>
+  /* Brand tokens - from design-system/guro-gps/MASTER.md (UI/UX Pro Max: Dark Mode, energetic orange + pace green) */
+  :root{
+    --bg:#0F172A; --bg-glow:#1E3A5F; --card:#192134; --border:rgba(255,255,255,.10);
+    --primary:#EA580C; --secondary:#F97316; --on-primary:#000;
+    --accent:#059669; --signal:#10B981; --on-accent:#000;
+    --fg:#FFFFFF; --muted:#94A3B8;
+    --font-head:"Outfit",system-ui,sans-serif; --font-body:"Rubik",system-ui,sans-serif;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html,body{width:1080px;height:1080px;overflow:hidden}
+  body{font-family:var(--font-body);color:var(--fg);position:relative;
+    background:radial-gradient(circle at 50% 36%,var(--bg-glow) 0%,#14243D 28%,var(--bg) 62%)}
+  .grid{position:absolute;inset:0;opacity:.14;
+    background-image:linear-gradient(#64748B 1px,transparent 1px),linear-gradient(90deg,#64748B 1px,transparent 1px);
+    background-size:54px 54px;mask-image:radial-gradient(circle at 50% 36%,#000 15%,transparent 70%)}
+  .route{position:absolute;inset:0}
+  header{position:absolute;top:54px;left:64px;right:64px;display:flex;justify-content:space-between;align-items:center}
+  .logo{height:64px;width:auto}
+  .chip-top{background:var(--card);border:1px solid var(--border);color:var(--muted);padding:11px 22px;border-radius:40px;
+    font-size:22px;font-weight:600;letter-spacing:2px;text-transform:uppercase}
+  .stage{position:absolute;top:124px;left:0;right:0;height:470px;display:flex;justify-content:center;align-items:center}
+  .rings{position:absolute;width:500px;height:500px;border-radius:50%;
+    background:radial-gradient(circle,rgba(16,185,129,.10) 0 24%,transparent 25% 40%,rgba(16,185,129,.12) 41% 42%,transparent 43% 62%,rgba(16,185,129,.08) 63% 64%,transparent 65%)}
+  .stage svg{position:relative;width:540px;height:444px;filter:drop-shadow(0 24px 40px rgba(0,0,0,.45))}
+  .info{position:absolute;left:64px;right:64px;top:586px}
+  h1{font-family:var(--font-head);font-size:72px;line-height:1;font-weight:800;letter-spacing:-1.5px}
+  .chips{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+  .chip{display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--border);padding:11px 20px;border-radius:12px;font-size:25px;font-weight:500}
+  .chip svg{flex:none}
+  footer{position:absolute;left:64px;right:64px;bottom:54px;display:flex;justify-content:space-between;align-items:flex-end;gap:24px}
+  .price{background:linear-gradient(135deg,var(--secondary),var(--primary));color:var(--on-primary);border-radius:24px;padding:16px 30px 18px;
+    box-shadow:0 0 0 1px rgba(255,255,255,.15) inset,0 16px 44px rgba(234,88,12,.40)}
+  .price small{display:block;font-size:19px;font-weight:600;letter-spacing:3px;opacity:.7}
+  .price b{display:block;font-family:var(--font-head);font-size:72px;line-height:1;font-weight:800;letter-spacing:-1px;margin:4px 0 6px}
+  .price em{display:block;font-style:normal;font-size:22px;font-weight:600}
+  .cta{display:flex;flex-direction:column;align-items:flex-end;gap:14px}
+  .btn{display:flex;align-items:center;gap:12px;background:var(--accent);color:var(--on-accent);font-family:var(--font-head);font-weight:700;font-size:30px;
+    padding:16px 28px;border-radius:999px;box-shadow:0 12px 32px rgba(5,150,105,.35)}
+  .cta p{font-size:23px;color:var(--muted);font-weight:500}
+</style></head>
+<body>
+<div class="grid"></div>
+<svg class="route" viewBox="0 0 1080 1080" fill="none">
+  <path d="M-20 560 C 160 520, 180 380, 330 360 S 560 420, 700 300 S 930 220, 1100 260" stroke="#10B981" stroke-opacity=".30" stroke-width="5" stroke-dasharray="2 18" stroke-linecap="round"/>
+</svg>
+<header>
+  <img class="logo" src="../../brand/logo-horizontal-white.svg" alt="Guro GPS">
+  <div class="chip-top" id="category"></div>
+</header>
+<div class="stage"><div class="rings"></div><svg id="art" viewBox="0 0 560 460"></svg></div>
+<div class="info"><h1 id="name"></h1><div class="chips" id="chips"></div></div>
+<footer>
+  <div class="price"><small>PRICE</small><b id="price"></b><em>Includes 12-month SIM + server</em></div>
+  <div class="cta"><div class="btn"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/><path d="M8 12h.01M12 12h.01M16 12h.01"/></svg>Order on WhatsApp</div><p>Pay by UPI · Delivery across India</p></div>
+</footer>
+
+<script>
+const O = "#F97316", T = "#10B981", D = "#192134", L = "#E2E8F0", M = "#94A3B8";
+const pin = (x, y, s = 1) => `<g transform="translate(${x} ${y}) scale(${s})">
+  <ellipse cx="0" cy="58" rx="16" ry="5" fill="#000" opacity=".25"/>
+  <path d="M0 -40C-22 -40 -38 -23 -38 -2 -38 26 0 56 0 56S38 26 38 -2C38 -23 22 -40 0 -40z" fill="${O}"/>
+  <circle cx="0" cy="-3" r="14" fill="#0F172A"/></g>`;
+const waves = (x, y, s = 1) => `<g transform="translate(${x} ${y}) scale(${s})" fill="none" stroke="${T}" stroke-width="7" stroke-linecap="round">
+  <path d="M-22 -10 A 32 32 0 0 1 22 -10"/><path d="M-42 -26 A 58 58 0 0 1 42 -26" opacity=".7"/><path d="M-62 -42 A 84 84 0 0 1 62 -42" opacity=".4"/></g>`;
+const device = (x, y, w, h) => `<g transform="translate(${x} ${y})">
+  <rect width="${w}" height="${h}" rx="${h * .28}" fill="${D}" stroke="${O}" stroke-width="5"/>
+  <circle cx="${w * .26}" cy="${h / 2}" r="${h * .14}" fill="${T}"/><rect x="${w * .48}" y="${h * .36}" width="${w * .36}" height="${h * .28}" rx="${h * .1}" fill="#2F4A68"/></g>`;
+
+const P = {
+  vehicle: {
+    name: "Car / Bike<br>GPS Tracker", price: 3499, category: "Vehicle", chips: ["Live tracking", "Car & bike", "Mobile app"],
+    art: `${waves(300, 95, .9)}${pin(300, 95, 1.1)}
+      <g transform="translate(20 175)">
+        <path d="M30 175 L70 108 Q90 78 135 72 L315 70 Q360 70 392 100 L440 140 Q492 146 500 180 L500 205 Q500 215 490 215 L40 215 Q28 215 28 203Z" fill="${L}"/>
+        <path d="M100 112 Q112 92 140 90 L225 89 L225 140 L80 140Z M240 89 L305 89 Q340 90 362 112 L390 140 L240 140Z" fill="#5B7BA0"/>
+        <rect x="440" y="160" width="40" height="14" rx="7" fill="${O}"/><rect x="34" y="165" width="26" height="12" rx="6" fill="#FF5A5A"/>
+        <circle cx="130" cy="215" r="46" fill="${D}"/><circle cx="130" cy="215" r="20" fill="${M}"/>
+        <circle cx="400" cy="215" r="46" fill="${D}"/><circle cx="400" cy="215" r="20" fill="${M}"/></g>`,
+  },
+  personal: {
+    name: "Personal<br>GPS Tracker", price: 3999, category: "Personal", chips: ["Pocket size", "Live location", "For family"],
+    art: `${waves(280, 70)}
+      <g transform="translate(175 95)">
+        <circle cx="105" cy="10" r="30" fill="none" stroke="${M}" stroke-width="12"/>
+        <rect x="0" y="32" width="210" height="290" rx="60" fill="${D}" stroke="${L}" stroke-width="6"/>
+        <rect x="35" y="70" width="140" height="70" rx="22" fill="#2F4A68"/><circle cx="70" cy="105" r="12" fill="${T}"/><rect x="95" y="96" width="60" height="18" rx="9" fill="${M}"/>
+        <circle cx="105" cy="230" r="52" fill="${O}"/><text x="105" y="244" font-size="38" font-weight="800" text-anchor="middle" fill="#1B0E00" font-family="Outfit">SOS</text></g>
+      ${pin(450, 330, .8)}`,
+  },
+  "child-card": {
+    name: "Child ID Card<br>GPS Tracker", price: 3999, category: "Kids safety", chips: ["School ID card", "Live location", "For kids"],
+    art: `<path d="M190 0 L268 120 M370 0 L292 120" stroke="${O}" stroke-width="22" stroke-linecap="round"/>
+      <g transform="translate(150 105)">
+        <rect x="112" y="0" width="36" height="34" rx="8" fill="${M}"/>
+        <rect x="0" y="22" width="260" height="335" rx="28" fill="${L}"/>
+        <rect x="0" y="22" width="260" height="66" rx="28" fill="${T}"/><rect x="0" y="60" width="260" height="28" fill="${T}"/>
+        <text x="130" y="66" font-size="26" font-weight="800" text-anchor="middle" fill="#0F172A" font-family="Outfit" letter-spacing="3">STUDENT ID</text>
+        <circle cx="130" cy="160" r="52" fill="#C9D6E3"/><circle cx="130" cy="145" r="22" fill="#5B7BA0"/><path d="M92 196 Q130 160 168 196" fill="#5B7BA0"/>
+        <rect x="40" y="235" width="180" height="16" rx="8" fill="#9DB2C8"/><rect x="40" y="265" width="130" height="14" rx="7" fill="#C9D6E3"/>
+        <rect x="40" y="300" width="64" height="38" rx="8" fill="${O}"/><path d="M52 312h40M52 326h40M72 304v30" stroke="#B85F10" stroke-width="3"/></g>
+      ${waves(455, 200, .8)}${pin(455, 200, .8)}`,
+  },
+  dog: {
+    name: "Dog<br>GPS Tracker", price: 4999, category: "Pets", chips: ["Collar fit", "Live location", "For pets"],
+    art: `<g transform="translate(140 40)">
+        <path d="M70 70 Q20 60 10 140 Q5 200 45 215 Q70 200 78 150Z" fill="#7A4E2D"/>
+        <path d="M210 70 Q260 60 270 140 Q275 200 235 215 Q210 200 202 150Z" fill="#7A4E2D"/>
+        <ellipse cx="140" cy="150" rx="105" ry="115" fill="#C68A55"/>
+        <ellipse cx="140" cy="215" rx="62" ry="48" fill="#F2D3B0"/>
+        <ellipse cx="140" cy="190" rx="26" ry="18" fill="#2A1A10"/><path d="M140 208 v18 M140 226 q-18 14 -32 2 M140 226 q18 14 32 2" stroke="#2A1A10" stroke-width="5" fill="none" stroke-linecap="round"/>
+        <circle cx="100" cy="130" r="13" fill="#2A1A10"/><circle cx="180" cy="130" r="13" fill="#2A1A10"/><circle cx="104" cy="126" r="4" fill="#fff"/><circle cx="184" cy="126" r="4" fill="#fff"/>
+        <path d="M45 280 Q140 320 235 280 L240 310 Q140 352 40 310Z" fill="${O}"/>
+        ${device(95, 300, 90, 60)}</g>
+      ${waves(470, 300, .75)}${pin(470, 300, .75)}`,
+  },
+  cattle: {
+    name: "Cow / Buffalo<br>Neck Band GPS", price: 5999, category: "Dairy & farm", chips: ["Neck band", "Cow & buffalo", "Live location"],
+    art: `<g transform="translate(120 25)">
+        <path d="M80 70 Q30 60 10 10 Q60 30 95 50Z M240 70 Q290 60 310 10 Q260 30 225 50Z" fill="#E9DCC3"/>
+        <ellipse cx="45" cy="105" rx="48" ry="22" fill="#3B3B3B" transform="rotate(-18 45 105)"/><ellipse cx="275" cy="105" rx="48" ry="22" fill="#3B3B3B" transform="rotate(18 275 105)"/>
+        <path d="M90 50 Q160 25 230 50 Q255 140 230 230 Q160 260 90 230 Q65 140 90 50Z" fill="#F5F5F2"/>
+        <path d="M95 55 Q130 40 160 45 Q150 110 100 130 Q80 95 95 55Z" fill="#3B3B3B"/>
+        <ellipse cx="160" cy="240" rx="78" ry="50" fill="#F2A7A7"/><ellipse cx="132" cy="240" rx="11" ry="15" fill="#B96B6B"/><ellipse cx="188" cy="240" rx="11" ry="15" fill="#B96B6B"/>
+        <circle cx="115" cy="145" r="12" fill="#222"/><circle cx="205" cy="145" r="12" fill="#222"/>
+        <path d="M70 300 Q160 335 250 300 L256 334 Q160 372 64 334Z" fill="${O}"/>
+        ${device(110, 318, 100, 66)}</g>
+      ${waves(480, 330, .75)}${pin(480, 330, .75)}`,
+  },
+  magnetic: {
+    name: "Magnetic GPS<br>10000mAh", price: 4499, category: "Portable", chips: ["10000mAh battery", "Magnetic mount", "No wiring"],
+    art: `${waves(280, 75)}
+      <g transform="translate(110 95)">
+        <rect x="0" y="0" width="340" height="210" rx="40" fill="${D}" stroke="${O}" stroke-width="6"/>
+        <rect x="34" y="34" width="150" height="62" rx="14" fill="none" stroke="${T}" stroke-width="6"/><rect x="184" y="52" width="12" height="26" rx="4" fill="${T}"/>
+        <rect x="44" y="44" width="98" height="42" rx="8" fill="${T}"/>
+        <text x="34" y="150" font-size="40" font-weight="800" fill="${L}" font-family="Outfit">10000mAh</text>
+        <path d="M250 40 v60 a36 36 0 0 0 72 0 v-60 h-22 v60 a14 14 0 0 1 -28 0 v-60z" fill="#FF5A5A"/><rect x="250" y="40" width="22" height="18" fill="${L}"/><rect x="300" y="40" width="22" height="18" fill="${L}"/></g>
+      <g fill="none" stroke="${M}" stroke-width="5" stroke-dasharray="6 10" stroke-linecap="round"><path d="M150 320 q130 40 260 0"/><path d="M130 345 q150 45 300 0"/></g>
+      <rect x="60" y="370" width="440" height="34" rx="10" fill="#5B7BA0"/><text x="280" y="395" font-size="20" font-weight="700" text-anchor="middle" fill="${L}" font-family="Outfit" letter-spacing="4">ANY METAL SURFACE</text>`,
+  },
+  ais140: {
+    name: "AIS 140<br>GPS Tracker", price: 4999, category: "Commercial", chips: ["Punjab · Haryana · Gujarat", "AIS 140", "Commercial vehicles"],
+    art: `${waves(150, 90, .8)}${pin(150, 90, .85)}
+      <g transform="translate(20 170)">
+        <path d="M20 40 Q20 10 50 10 L470 10 Q505 10 510 45 L520 190 Q520 205 505 205 L30 205 Q20 205 20 190Z" fill="${L}"/>
+        <rect x="20" y="130" width="500" height="22" fill="${O}"/>
+        <g fill="#5B7BA0"><rect x="45" y="35" width="70" height="70" rx="10"/><rect x="130" y="35" width="70" height="70" rx="10"/><rect x="215" y="35" width="70" height="70" rx="10"/><rect x="300" y="35" width="70" height="70" rx="10"/><path d="M390 35 H470 Q490 35 494 55 L500 120 H390Z"/></g>
+        <circle cx="120" cy="205" r="40" fill="${D}"/><circle cx="120" cy="205" r="17" fill="${M}"/><circle cx="420" cy="205" r="40" fill="${D}"/><circle cx="420" cy="205" r="17" fill="${M}"/></g>
+      <g transform="translate(330 40)"><rect width="190" height="100" rx="22" fill="${D}" stroke="${O}" stroke-width="5"/>
+        <text x="95" y="48" font-size="34" font-weight="800" text-anchor="middle" fill="${L}" font-family="Outfit">AIS 140</text>
+        <circle cx="50" cy="74" r="10" fill="${T}"/><rect x="72" y="66" width="70" height="16" rx="8" fill="#FF5A5A"/></g>`,
+  },
+};
+
+const id = new URLSearchParams(location.search).get("id") || "vehicle";
+const p = P[id];
+document.getElementById("name").innerHTML = p.name;
+document.getElementById("price").textContent = "₹" + p.price.toLocaleString("en-IN");
+document.getElementById("category").textContent = p.category;
+document.getElementById("chips").innerHTML = p.chips.map((c) => `<span class="chip"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>${c}</span>`).join("");
+document.getElementById("art").innerHTML = p.art;
+</script>
+</body></html>

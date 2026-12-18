@@ -1,0 +1,71 @@
+{
+  "_note": "Guro GPS products. Prices in INR. 'id' must be unique and short. Product names: max 24 characters (WhatsApp list limit). Check the descriptions and FAQs - edit anything that isn't right.",
+  "currency": "INR",
+  "deliveryCharge": 0,
+  "faqs": [
+    "CHECK AND EDIT THESE ANSWERS - the bot repeats them to customers.",
+    "Every price includes a 12-month subscription for the data SIM and the tracking server.",
+    "Delivery time: 3-5 working days across India.",
+    "Warranty: 1 year on the device.",
+    "Tracking: live location in the mobile app (Android and iPhone); login details are shared after delivery.",
+    "AIS 140 tracker is the government-approved device for commercial vehicles in Punjab, Haryana and Gujarat."
+  ],
+  "products": [
+    {
+      "id": "vehicle",
+      "name": "Car / Bike GPS Tracker",
+      "price": 3499,
+      "description": "Vehicle GPS tracker for cars and bikes. Live location on your phone. Price includes 12-month SIM + server subscription.",
+      "inStock": true,
+      "image": "public/products/vehicle.png"
+    },
+    {
+      "id": "personal",
+      "name": "Personal GPS Tracker",
+      "price": 3999,
+      "description": "Small personal tracker to carry in a bag or pocket. For family members and elders. Price includes 12-month SIM + server subscription.",
+      "inStock": true,
+      "image": "public/products/personal.png"
+    },
+    {
+      "id": "child-card",
+      "name": "Child ID Card GPS",
+      "price": 3999,
+      "description": "GPS tracker in a school ID card for children. Price includes 12-month SIM + server subscription.",
+      "inStock": true,
+      "image": "public/products/child-card.png"
+    },
+    {
+      "id": "dog",
+      "name": "Dog GPS Tracker",
+      "price": 4999,
+      "description": "GPS tracker for pet dogs, fits on the collar. Price includes 12-month SIM + server subscription.",
+      "inStock": true,
+      "image": "public/products/dog.png"
+    },
+    {
+      "id": "cattle",
+      "name": "Cow/Buffalo GPS Neckband",
+      "price": 5999,
+      "description": "Neck band GPS tracker for cows and buffaloes. Price includes 12-month SIM + server subscription.",
+      "inStock": true,
+      "image": "public/products/cattle.png"
+    },
+    {
+      "id": "magnetic",
+      "name": "Magnetic GPS 10000mAh",
+      "price": 4499,
+      "description": "Portable magnetic GPS tracker with 10000mAh battery. No wiring - sticks to any metal surface. Price includes 12-month SIM + server subscription.",
+      "inStock": true,
+      "image": "public/products/magnetic.png"
+    },
+    {
+      "id": "ais140",
+      "name": "AIS 140 GPS Tracker",
+      "price": 4999,
+      "description": "AIS 140 GPS tracker for commercial vehicles in Punjab, Haryana and Gujarat. Price includes 12-month SIM + server subscription.",
+      "inStock": true,
+      "image": "public/products/ais140.png"
+    }
+  ]
+}

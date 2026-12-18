@@ -1,0 +1,57 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<link rel="stylesheet" href="../scripts/cards/fonts/fonts.css">
+<style>
+  body{margin:0;width:1500px;font-family:Rubik,sans-serif;background:#E2E8F0}
+  .row{display:grid;grid-template-columns:120px 1fr 1fr 300px;align-items:center;border-bottom:1px solid #CBD5E1}
+  .label{font:700 28px Outfit;text-align:center;color:#0F172A}
+  .cell{height:230px;display:flex;align-items:center;justify-content:center;gap:18px}
+  .dark{background:#0F172A}.light{background:#fff}
+  .word{font-family:Outfit;font-weight:800;font-size:64px;letter-spacing:1px}
+  .dark .word{color:#fff}.light .word{color:#0F172A}
+  .word span{color:#EA580C}
+  .small{display:flex;gap:28px;align-items:center;justify-content:center;background:#fff}
+  .avatar{width:96px;height:96px;border-radius:50%;background:#0F172A;display:flex;align-items:center;justify-content:center}
+</style></head><body>
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <linearGradient id="og" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F97316"/><stop offset="1" stop-color="#EA580C"/></linearGradient>
+    <!-- A: G inside a map pin; the G's bar ends in a green location dot -->
+    <symbol id="A" viewBox="0 0 100 120">
+      <path d="M50 4C26.8 4 8 22.4 8 45.6 8 76 50 116 50 116S92 76 92 45.6C92 22.4 73.2 4 50 4Z" fill="url(#og)"/>
+      <path d="M65.6 30.4A22 22 0 1 0 72 46H54" fill="none" stroke="#0F172A" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="54" cy="46" r="7.5" fill="#10B981" stroke="#0F172A" stroke-width="3"/>
+    </symbol>
+    <!-- B: classic pin + satellite signal arcs -->
+    <symbol id="B" viewBox="0 0 120 120">
+      <path d="M46 20C26 20 10 35.6 10 55 10 80 46 114 46 114S82 80 82 55C82 35.6 66 20 46 20Z" fill="url(#og)"/>
+      <circle cx="46" cy="55" r="15" fill="#0F172A"/><circle cx="46" cy="55" r="6.5" fill="#10B981"/>
+      <g fill="none" stroke="#10B981" stroke-width="7" stroke-linecap="round">
+        <path d="M80 26A20 20 0 0 1 94 40"/><path d="M84 10A36 36 0 0 1 110 36"/>
+      </g>
+    </symbol>
+    <!-- C: a route drawn as a G, starting at a pin -->
+    <symbol id="C" viewBox="0 0 120 120">
+      <path d="M84 34A34 34 0 1 0 94 60H62" fill="none" stroke="url(#og)" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M62 60" stroke="#10B981"/>
+      <circle cx="62" cy="60" r="9" fill="#10B981"/>
+      <path d="M84 6C76.3 6 70 12.1 70 19.6 70 29 84 42 84 42S98 29 98 19.6C98 12.1 91.7 6 84 6Z" fill="#10B981"/><circle cx="84" cy="19.5" r="5" fill="#0F172A"/>
+    </symbol>
+  </defs>
+</svg>
+
+<div class="row"><div class="label">A</div>
+  <div class="cell dark"><svg width="92" height="110"><use href="#A"/></svg><div class="word">GURO <span>GPS</span></div></div>
+  <div class="cell light"><svg width="92" height="110"><use href="#A"/></svg><div class="word">GURO <span>GPS</span></div></div>
+  <div class="cell small"><svg width="24" height="29"><use href="#A"/></svg><svg width="48" height="58"><use href="#A"/></svg><div class="avatar"><svg width="54" height="65"><use href="#A"/></svg></div></div></div>
+
+<div class="row"><div class="label">B</div>
+  <div class="cell dark"><svg width="110" height="110"><use href="#B"/></svg><div class="word">GURO <span>GPS</span></div></div>
+  <div class="cell light"><svg width="110" height="110"><use href="#B"/></svg><div class="word">GURO <span>GPS</span></div></div>
+  <div class="cell small"><svg width="28" height="28"><use href="#B"/></svg><svg width="56" height="56"><use href="#B"/></svg><div class="avatar"><svg width="64" height="64"><use href="#B"/></svg></div></div></div>
+
+<div class="row"><div class="label">C</div>
+  <div class="cell dark"><svg width="110" height="110"><use href="#C"/></svg><div class="word">GURO <span>GPS</span></div></div>
+  <div class="cell light"><svg width="110" height="110"><use href="#C"/></svg><div class="word">GURO <span>GPS</span></div></div>
+  <div class="cell small"><svg width="28" height="28"><use href="#C"/></svg><svg width="56" height="56"><use href="#C"/></svg><div class="avatar"><svg width="64" height="64"><use href="#C"/></svg></div></div></div>
+</body></html>

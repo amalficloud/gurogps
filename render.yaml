@@ -1,0 +1,59 @@
+# Render Blueprint - Render reads this file when you choose New > Blueprint and pick this repo.
+# Settings marked "sync: false" are secrets: Render asks you to type them in during setup.
+services:
+  - type: web
+    name: guro-gps-whatsapp-bot
+    runtime: node
+    region: singapore        # closest Render region to India
+    plan: starter            # paid plan: stays awake + allows the disk below
+    buildCommand: npm ci
+    startCommand: npm start
+    healthCheckPath: /
+    disk:
+      name: orders-data
+      mountPath: /var/data
+      sizeGB: 1
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: DATA_DIR
+        value: /var/data
+      - key: BUSINESS_NAME
+        value: Guro GPS
+      - key: UPI_ID
+        value: hotelgoldencrown@icici
+      - key: SUPPORT_HOURS
+        value: Mon-Sat, 10am-7pm
+      - key: PAYMENT_QR_PATH
+        value: public/payment-qr.jpg
+      - key: CLAUDE_MODEL
+        value: claude-opus-5-5
+      - key: CLAUDE_EFFORT
+        value: low
+      - key: WHATSAPP_API_VERSION
+        value: v23.0
+      - key: ADMIN_USER
+        value: admin
+      - key: GOOGLE_SHEET_TAB
+        value: Orders
+      - key: WHATSAPP_VERIFY_TOKEN
+        generateValue: true  # random word; copy it from Render into Meta's webhook setup
+      # ---- secrets: you type these in on Render ----
+      - key: OWNER_PHONE
+        sync: false
+      - key: ADMIN_PASSWORD
+        sync: false
+      - key: ANTHROPIC_API_KEY
+        sync: false
+      - key: WHATSAPP_TOKEN
+        sync: false
+      - key: WHATSAPP_PHONE_NUMBER_ID
+        sync: false
+      - key: WHATSAPP_APP_SECRET
+        sync: false
+      - key: GOOGLE_SHEET_ID
+        sync: false
+      - key: GOOGLE_SERVICE_ACCOUNT_JSON
+        sync: false
+      - key: OWNER_ALERT_TEMPLATE
+        sync: false

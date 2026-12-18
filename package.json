@@ -1,0 +1,20 @@
+{
+  "name": "guro-gps-whatsapp-bot",
+  "version": "1.0.0",
+  "description": "WhatsApp Business ordering bot for Guro GPS (AI chat + QR payment + owner confirmation)",
+  "type": "module",
+  "main": "src/server.js",
+  "engines": {
+    "node": ">=22.9"
+  },
+  "scripts": {
+    "start": "node --env-file-if-exists=.env src/server.js",
+    "dev": "node --watch --env-file-if-exists=.env src/server.js",
+    "simulate": "node --env-file-if-exists=.env scripts/simulate.js"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.22.0",
+    "express": "^5.1.0",
+    "googleapis": "^150.0.0"
+  }
+}
