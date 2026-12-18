@@ -52,19 +52,32 @@ function validSignature(req) {
 }
 
 app.post("/webhook", express.raw({ type: "*/*", limit: "2mb" }), (req, res) => {
-  if (!validSignature(req)) return res.sendStatus(401);
+  if (!validSignature(req)) {
+    console.warn("⛔ Webhook call rejected: signature does not match. Check WHATSAPP_APP_SECRET on Render (App settings → Basic → App secret).");
+    return res.sendStatus(401);
+  }
   res.sendStatus(200); // answer Meta right away, then work in the background
   let body;
   try {
     body = JSON.parse(req.body.toString("utf8"));
   } catch {
+    console.warn("⚠️ Webhook body was not valid JSON");
     return;
   }
   for (const entry of body.entry || []) {
     for (const change of entry.changes || []) {
       const value = change.value || {};
+      if (change.field && change.field !== "messages") console.log(`📨 Webhook: ${change.field} (ignored)`);
+      // Delivery reports: log failures so problems (expired token, number not allowed…) show in the logs.
+      for (const st of value.statuses || []) {
+        if (st.status === "failed") {
+          const e = st.errors?.[0] || {};
+          console.warn(`❌ WhatsApp could not deliver a message to …${String(st.recipient_id).slice(-4)}: ${e.code} ${e.title || ""} ${e.error_data?.details || ""}`);
+        }
+      }
       const names = Object.fromEntries((value.contacts || []).map((c) => [c.wa_id, c.profile?.name]));
       for (const msg of value.messages || []) {
+        console.log(`📩 ${msg.type} message from …${String(msg.from).slice(-4)}`);
         if (alreadySeen(msg.id)) continue;
         enqueue(msg.from, () => handleMessage(msg, names[msg.from]));
       }
