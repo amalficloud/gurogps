@@ -31,9 +31,9 @@ git -C ~/guro-gps-whatsapp-bot push -u origin main
   *(Easier alternative: install **GitHub Desktop**, choose File → Add Local Repository → pick the `guro-gps-whatsapp-bot` folder → Publish → keep "Private" ticked.)*
 
 ## Step 3 – Host it on Render (15 min)
-- [ ] Go to **render.com** → **Sign up with GitHub** → allow Render to see the `guro-gps-whatsapp-bot` repo.
-- [ ] Add a payment card (the bot uses the **Starter** plan, about **$7/month** + $0.25/month for the 1 GB disk that stores orders).
-- [ ] Click **New + → Blueprint** → pick `guro-gps-whatsapp-bot` → Render reads `render.yaml` and shows the settings to fill:
+- [ ] Go to **render.com** → **Sign up with GitHub** → allow Render to see the `gurogps` repo.
+- [ ] The bot uses Render's **free** plan: no card needed. It sleeps after 15 minutes without messages (the first reply after that takes ~1 minute) and orders saved on the server reset on every redeploy, so set up the **Google Sheet** (README) to keep a permanent order record. To upgrade later: change `plan: free` to `plan: starter` in `render.yaml` and add a 1 GB disk with `DATA_DIR=/var/data`.
+- [ ] Click **New + → Blueprint** → pick `gurogps` → Render reads `render.yaml` and shows the settings to fill:
 
 | Setting | What to type |
 |---|---|

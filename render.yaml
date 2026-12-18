@@ -5,19 +5,13 @@ services:
     name: guro-gps-whatsapp-bot
     runtime: node
     region: singapore        # closest Render region to India
-    plan: starter            # paid plan: stays awake + allows the disk below
+    plan: free               # free plan: sleeps after 15 min idle, no disk (orders reset on redeploy - keep the Google Sheet on)
     buildCommand: npm ci
     startCommand: npm start
     healthCheckPath: /
-    disk:
-      name: orders-data
-      mountPath: /var/data
-      sizeGB: 1
     envVars:
       - key: NODE_VERSION
         value: "22"
-      - key: DATA_DIR
-        value: /var/data
       - key: BUSINESS_NAME
         value: Guro GPS
       - key: UPI_ID
