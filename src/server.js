@@ -13,6 +13,28 @@ const app = express();
 
 app.get("/", (_req, res) => res.send(`${config.businessName} WhatsApp bot is running ✅`));
 
+// Privacy policy page (Meta requires a public URL before the app can go Live).
+app.get("/privacy", (_req, res) => {
+  const name = config.businessName;
+  res.type("html").send(`<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>Privacy Policy – ${name}</title>
+<style>body{font:16px/1.6 system-ui,sans-serif;max-width:720px;margin:40px auto;padding:0 20px;color:#0f172a}h1{font-size:26px}h2{font-size:18px;margin-top:28px}</style>
+</head><body>
+<h1>${name} – Privacy Policy</h1>
+<p>This policy explains how ${name} handles information when you chat with us or order on WhatsApp.</p>
+<h2>What we collect</h2>
+<p>Your WhatsApp number and name, the messages you send us, the products you order, your delivery name, address and pincode, and payment screenshots you share.</p>
+<h2>How we use it</h2>
+<p>Only to answer your questions, take and deliver your order, confirm your payment and send you order updates. Replies may be written with the help of an AI assistant.</p>
+<h2>Who we share it with</h2>
+<p>Our service providers that run this chat: Meta (WhatsApp), Anthropic (AI replies), our hosting provider and Google Sheets (order records), plus the courier that delivers your order. We do not sell your data.</p>
+<h2>How long we keep it</h2>
+<p>Order records are kept as long as needed for delivery, warranty, support and legal requirements. Chat history used for replies is cleared after inactivity.</p>
+<h2>Your choices</h2>
+<p>To see, correct or delete your data, or to stop messages, message us on WhatsApp and say so.</p>
+</body></html>`);
+});
+
 // ---------- Meta webhook verification ----------
 app.get("/webhook", (req, res) => {
   if (req.query["hub.mode"] === "subscribe" && req.query["hub.verify_token"] === config.wa.verifyToken) {
